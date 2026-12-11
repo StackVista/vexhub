@@ -2,7 +2,7 @@
   "@context": "https://openvex.dev/ns/v0.2.0",
   "@id": "https://github.com/StackVista/vexhub/pkg/oci/stackstate-k8s-agent/CVE-2026-6100",
   "author": "SUSE Observability Security Team",
-  "version": 13,
+  "version": 14,
   "statements": [
     {
       "vulnerability": {
@@ -183,6 +183,9 @@
             },
             {
               "@id": "pkg:generic/python@3.13.16"
+            },
+            {
+              "@id": "pkg:generic/python@3.13.18"
             }
           ]
         },
@@ -200,6 +203,9 @@
             },
             {
               "@id": "pkg:generic/python@3.13.16"
+            },
+            {
+              "@id": "pkg:generic/python@3.13.18"
             }
           ]
         },
@@ -217,124 +223,7 @@
             },
             {
               "@id": "pkg:generic/python@3.13.16"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:8ce3079f527318910b69042ae3b2c3b0d1861ebe8003332dcb52d5a33eca1f6c?repository_url=quay.io/stackstate",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:8ce3079f527318910b69042ae3b2c3b0d1861ebe8003332dcb52d5a33eca1f6c?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:eeaedbed37f105f341d6f584c6e180dc578dc6d3175ed08399257d9b020c2792?repository_url=quay.io/stackstate",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:eeaedbed37f105f341d6f584c6e180dc578dc6d3175ed08399257d9b020c2792?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:a0738b65c3274de9fbe3755d8e755c0c9eab6c6a9dfbf7e8a72e839b31bfb9f2?repository_url=quay.io/stackstate",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:a0738b65c3274de9fbe3755d8e755c0c9eab6c6a9dfbf7e8a72e839b31bfb9f2?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:ae76f7f2cd651836c0f1bcd51bbd65b153ec071eb88f5511b4ef2ea6c317211b?repository_url=quay.io/stackstate",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:ae76f7f2cd651836c0f1bcd51bbd65b153ec071eb88f5511b4ef2ea6c317211b?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:27e01e371abc5d7534e1bc1102b01c23cea8a29af6dad549215faf60907c347d?repository_url=quay.io/stackstate",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:27e01e371abc5d7534e1bc1102b01c23cea8a29af6dad549215faf60907c347d?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:fe9c759e352389204e7cf2395c1f98fd3e7dd70231287f0076c0e3e544b439ab?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:2527f8a5d5829619f45cfcf9078dc3f003b0201d02622b2c3384a4a938dc2319?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:c7dfaa6332b24126fdb7f95b2cdb28f13f2fdca01d99e9e88f88f3d8c036bb4c?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:c0844e99b9dcb5f5962a542ff5081be83bc7065610c5f5404dab287d9e8a09cf?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
-            {
-              "@id": "pkg:generic/python@3.13.18"
-            }
-          ]
-        },
-        {
-          "@id": "pkg:oci/stackstate-k8s-agent@sha256:2acc0677134d389df87e43cc2af6150f191deeac00911e35e7bd5dd3b12b0b75?repository_url=quay.io/stackstate/stackstate-k8s-agent",
-          "subcomponents": [
+            },
             {
               "@id": "pkg:generic/python@3.13.18"
             }
@@ -344,8 +233,8 @@
       "status": "not_affected",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "CVE-2025-15367 affects the POP3._putcmd sink in CPython's Lib/poplib.py: attacker-controlled command arguments containing newlines can inject additional POP3 commands. The vulnerable module is present in the embedded interpreter, but the shipped SUSE Observability agent and integrations do not import poplib, construct POP3/POP3_SSL clients or call this sink. Reinspection of /opt/stackstate-agent (including site-packages, bundled integrations and python-scripts), /etc/stackstate-agent and /etc/cont-init.d on both published architectures found only the defining stdlib poplib.py, inert pydoc module documentation, the bytecode build manifest and curl protocol headers; those references do not call the affected Python API. The shipped /etc/stackstate-agent/checks.d is empty on both architectures. Source review of the agent's rtloader check execution path is consistent with these packaged integrations. This applicability assessment covers the shipped agent runtime and integrations, not arbitrary customer-mounted Python checks or use of the image as a general-purpose Python environment. The conclusion rests on absence of POP3 client call paths, not exposed ports, container UID or CVSS severity.",
-      "status_notes": "Revalidated on 2026-10-22 for quay.io/stackstate/stackstate-k8s-agent:11da0d93, index sha256:70d6089a32a433d75152a508644680f92cf490a38682e0c9d07bf41043667b9c; inspected linux/amd64 sha256:e57d283eb36581c71b294ecb48d81f6e048246f59259c75611dd8a590c222003 and linux/arm64 sha256:f6d6adda50feabb410957661cd5fea2f78e31cf5b24802b729854b1bfaea8c04. The dev scan (https://github.com/StackVista/cve-reporter/actions/runs/39794456472, attempt 1) identifies pkg:generic/python@3.13.16 at /opt/stackstate-agent/embedded/bin/python3.13; AMD64 execution confirms 3.13.16, and both architectures ship identical poplib.py (SHA256 527e714523264093910a0a0b1a55c6583f952835c89061537fc40ad98c347056). ARM64 was inspected as a filesystem, not executed. The current residual references are accounted for in the impact statement instead of repeating the historical exact-hit-count claim. Upstream v3.13.17 still has the unvalidated _putcmd implementation (https://github.com/python/cpython/blob/v3.13.17/Lib/poplib.py), and the current 3.13 branch has no POP3 fix. The PSF CNA record (https://www.cve.org/CVERecord?id=CVE-2025-15367) still names 3.15.0a6 as the fix boundary; no compatible released 3.13.x fix was found. Retained the previously reviewed 3.13.13-3.13.15 pins, including the 2026-09-06 review of ff38da51 (index sha256:4ebe6280d7c28e07ab1447e1497fbe855ee1229e9ef38b3e9945145cb0367616), and added only the reviewed 3.13.16 pin. Revalidated for the published 3.13.18 artifacts on 2026-10-27: independent review confirmed the unchanged poplib.py and unchanged supported-runtime reachability premise. Its reviewed SHA256 remains 527e714523264093910a0a0b1a55c6583f952835c89061537fc40ad98c347056. Python 3.13.18 coverage is limited to the listed immutable Quay index, signed architecture indexes and AMD64/ARM64 leaf digests of stackstate-k8s-agent:3e7e2d95, built from https://github.com/StackVista/stackstate-agent/commit/3e7e2d95587599d7c76518582e12220201be6d1f. Publication and signed receipts: https://github.com/StackVista/stackstate-agent/actions/runs/40487922146. Published native runtime evidence: https://github.com/StackVista/stackstate-agent/actions/runs/40490532185. Independent review: https://github.com/StackVista/cve-reporter/issues/100#issuecomment-6438352632. Human approval of these scoped decisions: https://github.com/StackVista/cve-reporter/issues/100#issuecomment-6439983665. No unversioned Python 3.13.18 product, mutable tag, unverified mirror or other image digest is covered. Revalidated on 2026-10-29 for only the five added immutable Quay digests from source 431eff6bf393d845d75f2d3e7c954ff692572ff0 and publication https://github.com/StackVista/stackstate-agent/actions/runs/40722883192. Independent applicability/provenance review: https://github.com/StackVista/stackstate-mission-control/blob/0eb06daa64c82bd8a34ec163847a8d0420b4ba2d/official-plans/cve-scan-40870003216/agent-evidence-review.md. Exact published-leaf native checks: https://github.com/StackVista/stackstate-agent/actions/runs/40882561271; both architectures passed interpreter/source/module identity, non-root fd-based rmtree support and the maintained test_runtime_maintenance without skipping. The earlier human approval covers older artifacts; this extension requires fresh human VEX review. Current shipped integrations are pinned to 9489042512f704ce00b82461207343ec7402d709; ddtrace's poplib reference is an inert stdlib exclusion list. Vulnerable POP3 code remains present, with no supported shipped caller; arbitrary customer-mounted checks remain excluded.",
-      "timestamp": "2026-10-29T13:35:48Z",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. The packaged poplib.py is unchanged from the previously reviewed 3.13.18 payloads (SHA256 527e714523264093910a0a0b1a55c6583f952835c89061537fc40ad98c347056). Inspection of both complete /opt/stackstate-agent and /etc payloads, including Python sources, bytecode and native libraries, found no POP3 client caller; ddtrace contains only a stdlib module exclusion-list entry. The shipped checks.d directories are empty. This replaces the earlier 3.13.18 digest-only coverage from https://github.com/StackVista/vexhub/pull/48 and https://github.com/StackVista/vexhub/pull/49 with the three existing unversioned agent image products; previous Python-version coverage is retained. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z",
       "action_statement": "This statement is pinned to the interpreter versions listed in subcomponents; extend coverage only after confirming that shipped runtime code still does not import poplib or invoke POP3/POP3_SSL. Re-review if an agent check, integration or helper script begins opening a POP3 session. Prefer a supported upstream 3.13.x fix when one becomes available."
     },
     {
@@ -1790,7 +1679,289 @@
       "timestamp": "2026-10-29T13:35:48Z",
       "impact_statement": "The agent embeds the upstream CPython 3.13.18 release, which includes the Python 3.13 cleanup fix 0478b52788117db4b831b3efd648f56b777628aa (https://github.com/python/cpython/pull/158429; https://github.com/python/cpython/blob/v3.13.18/Lib/tempfile.py). The vulnerable TemporaryDirectory cleanup behavior is absent from these verified artifacts. The maintained non-root test_runtime_maintenance regression forces a PermissionError and directory-to-symlink race and verifies that cleanup preserves the outside file, its contents, permissions and modification time; it passes in the published native AMD64 and ARM64 images. Test source: https://github.com/StackVista/stackstate-agent/blob/3e7e2d95587599d7c76518582e12220201be6d1f/scripts/test_embedded_python_security.py. Grype still reports CVE-2026-12345 using its NVD CPE constraint <3.15.0rc3, which does not describe this verified fixed 3.13 patch release.",
       "status_notes": "Python 3.13.18 coverage is limited to the listed immutable Quay index, signed architecture indexes and AMD64/ARM64 leaf digests of stackstate-k8s-agent:3e7e2d95, built from https://github.com/StackVista/stackstate-agent/commit/3e7e2d95587599d7c76518582e12220201be6d1f. Publication and signed receipts: https://github.com/StackVista/stackstate-agent/actions/runs/40487922146. Published native runtime evidence: https://github.com/StackVista/stackstate-agent/actions/runs/40490532185. Independent review: https://github.com/StackVista/cve-reporter/issues/100#issuecomment-6438352632. Human approval of these scoped decisions: https://github.com/StackVista/cve-reporter/issues/100#issuecomment-6439983665. No unversioned Python 3.13.18 product, mutable tag, unverified mirror or other image digest is covered. Revalidated on 2026-10-29 for only the five added immutable Quay digests from source 431eff6bf393d845d75f2d3e7c954ff692572ff0 and publication https://github.com/StackVista/stackstate-agent/actions/runs/40722883192. Independent applicability/provenance review: https://github.com/StackVista/stackstate-mission-control/blob/0eb06daa64c82bd8a34ec163847a8d0420b4ba2d/official-plans/cve-scan-40870003216/agent-evidence-review.md. Exact published-leaf native checks: https://github.com/StackVista/stackstate-agent/actions/runs/40882561271; both architectures passed interpreter/source/module identity, non-root fd-based rmtree support and the maintained test_runtime_maintenance without skipping. The earlier human approval covers older artifacts; this extension requires fresh human VEX review. Packaged tempfile.py and shutil.py match upstream v3.13.18 with cleanup fix 0478b52788117db4b831b3efd648f56b777628aa; this is fixed code, not a non-reachability claim."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-103995"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded http.client validates Content-Length and chunk-size integers instead of accepting signed or otherwise invalid framing values. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/950b3787b3a63e9d1175c456c22a63f0b0e5df0d, applied as deps/cpython/0003-http-client-framing.patch. The installed Lib/http/client.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107784"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded tarfile extraction filters reject Windows drive-relative member names and link targets. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/0f15713e237d478862c0e948882fba8defd9ca4b, applied as deps/cpython/0004-tarfile-drive-relative-paths.patch. The installed Lib/tarfile.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-115559"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded imaplib discards buffered plaintext responses and cached capability state when switching to TLS. The upstream 3.13 backport handles its buffered file implementation. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/ffe572873595c6d12c9d96a6a0b0363f497432c4, applied as deps/cpython/0007-imap-starttls-state.patch. The installed Lib/imaplib.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-115791"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded gzip, tarfile and zipfile command-line entry points remove the startup import path so extracted files cannot shadow standard-library imports. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/cf8df7df7f0fe282d98828878547034230dd0c81, applied as deps/cpython/0006-archive-cli-import-path.patch. The installed Lib/gzip.py, Lib/tarfile.py and Lib/zipfile/__init__.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-116566"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded socket.getaddrinfo rejects null bytes in string and byte-string host and port arguments instead of silently truncating them. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/ce7576dd2e92016a16a4b3dd7be06b6131a67524, applied as deps/cpython/0009-socket-address-null-bytes.patch. Published AMD64 interpreter execution passes the maintained host/port null-byte regression; native AMD64 and ARM64 package CI passes the same regression.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124249"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded http.cookiejar applies cookie policy before allowing an expired Set-Cookie header to delete a stored cookie, preventing cross-domain deletion. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/56d893d8d44b75f2bd70d41d4a943346247d4603, applied as deps/cpython/0005-cookiejar-expiry-policy.patch. The installed Lib/http/cookiejar.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-16052"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "impact_statement": "The embedded http.cookies.Morsel rejects separator semicolons in cookie attributes and escapes the comment attribute, preventing injection of additional attributes. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/b502bf03a8ad97dd4a146c77b475073f6678b5ba, applied as deps/cpython/0008-cookie-attribute-separators.patch. The installed Lib/http/cookies.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "timestamp": "2026-12-11T12:00:52Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-19552"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=quay.io/stackstate/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent?repository_url=registry.rancher.com/suse-observability/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/stackstate-k8s-agent",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.18"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "CVE-2026-19552 affects ssl.get_server_certificate(addr, ca_certs=...): the helper validates the certificate chain but does not verify the server hostname. The vulnerable helper is present in embedded Python 3.13.18. Inspection of the complete published AMD64 and ARM64 /opt/stackstate-agent and /etc payloads, including integrations, site-packages, helper scripts, Python bytecode and native libraries, found get_server_certificate only in its defining ssl.py, that module's bytecode and libpython's embedded module documentation; no shipped caller imports or invokes the helper. Other uses of ssl, SSLContext, requests or urllib3 do not execute this helper. The shipped checks.d directories are empty. This assessment covers the shipped SUSE Observability agent and integrations; arbitrary customer-mounted Python checks or general-purpose Python use are outside its scope. Upstream issue: https://github.com/python/cpython/issues/161503.",
+      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Both architectures ship identical ssl.py, SHA256 3ea103be59b47ad58cb53b249e5b74d00c87b54b20650e208e3b4b9ca533e9e8. The 3.13 backport https://github.com/python/cpython/pull/161576 is still open; this is a reachability assessment, not a fixed-code assertion. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
+      "action_statement": "Prefer a supported upstream 3.13 maintenance release containing the fix when available. Re-review if any shipped integration or helper starts using ssl.get_server_certificate, or the supported runtime scope changes.",
+      "timestamp": "2026-12-11T12:00:52Z"
     }
   ],
-  "timestamp": "2026-10-29T13:35:48Z"
+  "timestamp": "2026-12-11T12:00:52Z"
 }
