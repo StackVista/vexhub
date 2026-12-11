@@ -2,7 +2,7 @@
   "@context": "https://openvex.dev/ns/v0.2.0",
   "@id": "https://github.com/StackVista/vexhub/pkg/oci/stackstate-k8s-agent/CVE-2026-6100",
   "author": "SUSE Observability Security Team",
-  "version": 15,
+  "version": 16,
   "statements": [
     {
       "vulnerability": {
@@ -1743,10 +1743,12 @@
           ]
         }
       ],
-      "status": "fixed",
-      "impact_statement": "The embedded tarfile extraction filters reject Windows drive-relative member names and link targets. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/0f15713e237d478862c0e948882fba8defd9ca4b, applied as deps/cpython/0004-tarfile-drive-relative-paths.patch. The installed Lib/tarfile.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
-      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
-      "timestamp": "2026-12-11T12:00:52Z"
+      "status": "not_affected",
+      "impact_statement": "CVE-2026-107784 is a Windows tarfile extraction-filter defect: a member name or link target such as C:foo can resolve against a drive working directory instead of the extraction destination. The agent image runs Linux on both AMD64 and ARM64, where tarfile uses os.path=posixpath, which has no Windows drive-relative resolution. C:foo is an ordinary relative POSIX filename and joins beneath the extraction destination, including with the original unpatched Python 3.13.18 tarfile implementation. Although tarfile and archive-reading helpers are bundled, the affected Windows path semantics are not in an agent execution path; no shipped caller substitutes ntpath for tarfile path handling. This assessment is independent of the installed tarfile backport. Upstream defect and platform requirement: https://github.com/python/cpython/issues/161323.",
+      "status_notes": "Reassessed on 2026-12-11 against the published Linux AMD64 and ARM64 payloads of quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, source https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. The bundled integrations are selected by STACKSTATE_INTEGRATIONS_VERSION 7.78.2-7. Publication and native interpreter evidence: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. The previously verified upstream backport from https://github.com/StackVista/stackstate-agent/pull/633 remains present, but this not_affected assessment does not depend on that backport and therefore also applies to the shipped-runtime context of older unpatched Python 3.13.18 agent builds. The existing three unpinned agent image products and exact Python 3.13.18 subcomponent are unchanged. This covers only the shipped SUSE Observability agent and bundled integrations, not arbitrary customer-mounted Python checks or general-purpose interpreter use.",
+      "timestamp": "2026-12-11T12:54:04Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "action_statement": "Re-review if the product gains a Windows image or any shipped archive caller replaces POSIX path handling with Windows path semantics."
     },
     {
       "vulnerability": {
@@ -1778,10 +1780,12 @@
           ]
         }
       ],
-      "status": "fixed",
-      "impact_statement": "The embedded imaplib discards buffered plaintext responses and cached capability state when switching to TLS. The upstream 3.13 backport handles its buffered file implementation. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/ffe572873595c6d12c9d96a6a0b0363f497432c4, applied as deps/cpython/0007-imap-starttls-state.patch. The installed Lib/imaplib.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
-      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
-      "timestamp": "2026-12-11T12:00:52Z"
+      "status": "not_affected",
+      "impact_statement": "CVE-2026-115559 requires an imaplib.IMAP4 client to call starttls(), then consume plaintext state buffered before the TLS handshake as protected IMAP responses. The imaplib module is present in embedded Python 3.13.18, but neither the shipped agent nor its bundled integrations imports imaplib, constructs IMAP4/IMAP4_SSL clients or invokes starttls(). Inspection of both published architectures, including /opt/stackstate-agent sources, site-packages, helper scripts, bytecode, native libraries and /etc entrypoint configuration, found only the defining stdlib imaplib.py, inert module documentation/exclusion lists and bytecode build metadata. The IMAP reference in poplib.py is a historical comment, not a caller. The shipped checks.d directories are empty. Absence of an IMAP client path makes the vulnerable STARTTLS state transition unreachable regardless of whether the backport is installed. Upstream defect: https://github.com/python/cpython/issues/160369.",
+      "status_notes": "Reassessed on 2026-12-11 against the published Linux AMD64 and ARM64 payloads of quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, source https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. The bundled integrations are selected by STACKSTATE_INTEGRATIONS_VERSION 7.78.2-7. Publication and native interpreter evidence: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. The previously verified upstream backport from https://github.com/StackVista/stackstate-agent/pull/633 remains present, but this not_affected assessment does not depend on that backport and therefore also applies to the shipped-runtime context of older unpatched Python 3.13.18 agent builds. The existing three unpinned agent image products and exact Python 3.13.18 subcomponent are unchanged. This covers only the shipped SUSE Observability agent and bundled integrations, not arbitrary customer-mounted Python checks or general-purpose interpreter use.",
+      "timestamp": "2026-12-11T12:54:04Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "action_statement": "Re-review if a shipped integration or helper begins using imaplib or IMAP STARTTLS, or the supported runtime scope changes."
     },
     {
       "vulnerability": {
@@ -1813,10 +1817,12 @@
           ]
         }
       ],
-      "status": "fixed",
-      "impact_statement": "The embedded gzip, tarfile and zipfile command-line entry points remove the startup import path so extracted files cannot shadow standard-library imports. The verified d8872788 payload retains Python version 3.13.18 and includes the unchanged upstream 3.13 fix https://github.com/python/cpython/commit/cf8df7df7f0fe282d98828878547034230dd0c81, applied as deps/cpython/0006-archive-cli-import-path.patch. The installed Lib/gzip.py, Lib/tarfile.py and Lib/zipfile/__init__.py on both published architectures is byte-for-byte identical to upstream Python 3.13.18 with the seven reviewed backports applied.",
-      "status_notes": "Verified on 2026-12-11 in quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, AMD64 leaf sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548 and ARM64 leaf sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5. Source: https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. Publication and native 13-test runtime validation: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. Patch provenance and independent/human source review: https://github.com/StackVista/stackstate-agent/pull/633. Remco Beckers, VEX decision owner, approved agent-only Python 3.13.18 coverage without image tag or digest constraints on 2026-12-11 for internal scans; this intentionally also suppresses older 3.13.18 agent builds lacking these backports. No other Python version or image gains coverage.",
-      "timestamp": "2026-12-11T12:00:52Z"
+      "status": "not_affected",
+      "impact_statement": "CVE-2026-115791 requires execution of the gzip, tarfile or zipfile command-line extraction entry point with a startup import path pointing to a directory where an archive can place a module such as traceback.py. Both published architectures bundle these library modules, but the agent entrypoint and initialization scripts launch the agent binary and shipped checks, not python -m gzip, python -m tarfile or python -m zipfile. Inspection of the complete /opt/stackstate-agent and /etc payloads found no shipped caller of their main() functions, archive __main__ wrappers or equivalent runpy invocation. Bundled library callers use APIs such as tarfile.open/extractfile, gzip decompression and zipfile.ZipFile; importing or calling those APIs does not enter the vulnerable command-line main path. The build frontend also uses archive library APIs rather than these command-line entry points. The shipped checks.d directories are empty. The affected command-line extraction path is therefore absent from supported agent execution, independently of the installed CLI backport. Upstream defect: https://github.com/python/cpython/issues/161705.",
+      "status_notes": "Reassessed on 2026-12-11 against the published Linux AMD64 and ARM64 payloads of quay.io/stackstate/stackstate-k8s-agent:d8872788, index sha256:c10602f22c3a6277ddd8a771ee97377fbe91e26ba9f281aee44a13bb42a2321e, source https://github.com/StackVista/stackstate-agent/commit/d8872788a8d9ab280b3a6603f8b3e27559ac6b13. The bundled integrations are selected by STACKSTATE_INTEGRATIONS_VERSION 7.78.2-7. Publication and native interpreter evidence: https://github.com/StackVista/stackstate-agent/actions/runs/48755546578. The previously verified upstream backport from https://github.com/StackVista/stackstate-agent/pull/633 remains present, but this not_affected assessment does not depend on that backport and therefore also applies to the shipped-runtime context of older unpatched Python 3.13.18 agent builds. The existing three unpinned agent image products and exact Python 3.13.18 subcomponent are unchanged. This covers only the shipped SUSE Observability agent and bundled integrations, not arbitrary customer-mounted Python checks or general-purpose interpreter use.",
+      "timestamp": "2026-12-11T12:54:04Z",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "action_statement": "Re-review if an agent entrypoint, shipped integration or helper begins invoking gzip, tarfile or zipfile as a CLI or calling its main entry point. Arbitrary operator CLI use and customer-mounted checks require a separate assessment."
     },
     {
       "vulnerability": {
@@ -1961,5 +1967,5 @@
       "timestamp": "2026-12-11T12:00:52Z"
     }
   ],
-  "timestamp": "2026-12-11T12:52:10Z"
+  "timestamp": "2026-12-11T12:54:04Z"
 }
