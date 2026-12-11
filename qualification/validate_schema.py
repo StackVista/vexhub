@@ -18,7 +18,7 @@ path = "pkg/oci/stackstate-k8s-agent/scan.openvex.json"
 before = json.loads(Path(path).read_text())
 candidate = json.loads(Path("_candidate", path).read_text())
 first = json.loads(urllib.request.urlopen(
-    "https://raw.githubusercontent.com/StackVista/vexhub/2ec86c5/" + path).read())
+    "https://raw.githubusercontent.com/StackVista/vexhub/2ec86c52760e9b27982d12e1ce67e6fd06a80f18/" + path).read())
 errors = list(validator.iter_errors(before))
 assert {tuple(error.absolute_path) for error in errors} == {
     ("statements", 9, "action_statement"), ("statements", 11, "action_statement")
