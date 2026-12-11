@@ -1,0 +1,96 @@
+name: Qualify agent Python VEX
+on:
+  push:
+    branches: [validation/agent-python-31318-vex]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+            digest: sha256:ad42b8f22cc814fc15cb266037c007c9d60c8ea4996a1fcd8baa26c171231548
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            digest: sha256:7734487a02e0d78d7ac318d1f2604cb08ed84d0f1858c3b94afaf2b71f8eeda5
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      IMAGE: quay.io/stackstate/stackstate-k8s-agent@${{ matrix.digest }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: StackVista/image-pipeline
+          ref: 692f34a952941ed043fb1145de4933206108c5e1
+          path: _pipeline
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          ref: 9d0025c4e853fb06141c7bc8fd25bc040421feb1
+          path: _candidate
+          persist-credentials: false
+      - name: Published interpreter identity and maintained regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          docker pull "${IMAGE}"
+          docker image inspect "${IMAGE}" > reports/image-identity.json
+          test "$(docker image inspect "${IMAGE}" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = d8872788a8d9ab280b3a6603f8b3e27559ac6b13
+          curl -fLsS https://raw.githubusercontent.com/StackVista/stackstate-agent/d8872788a8d9ab280b3a6603f8b3e27559ac6b13/scripts/test_embedded_python_security.py > reports/test_embedded_python_security.py
+          docker run --rm -i --network none --user 1000:1000 \
+            --entrypoint /opt/stackstate-agent/embedded/bin/python3.13 "${IMAGE}" - \
+            < reports/test_embedded_python_security.py 2>&1 | tee reports/runtime.txt
+      - name: Baseline shared scan using published hubs
+        uses: ./_pipeline/.github/actions/scan-image
+        with:
+          image: ${{ env.IMAGE }}
+          mode: inform
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          with-grype: "true"
+          upload-sarif: "false"
+      - name: Substitute only the candidate StackVista hub and rescan
+        shell: bash
+        env:
+          GRYPE_DB_AUTO_UPDATE: "false"
+          GRYPE_CHECK_FOR_APP_UPDATE: "false"
+        run: |
+          set -euo pipefail
+          cache="${TRIVY_CACHE_DIR:-${HOME}/.cache/trivy}/vex/repositories"
+          stackvista="${cache}/stackvista/0.1"
+          if [ ! -f "${stackvista}/index.json" ]; then
+            stackvista="${stackvista}/vexhub-main"
+          fi
+          test -f "${stackvista}/index.json"
+          cp "${stackvista}/pkg/oci/stackstate-k8s-agent/scan.openvex.json" reports/baseline-agent.openvex.json
+          cp _candidate/pkg/oci/stackstate-k8s-agent/scan.openvex.json "${stackvista}/pkg/oci/stackstate-k8s-agent/scan.openvex.json"
+          cp _candidate/index.json "${stackvista}/index.json"
+          cp _candidate/pkg/oci/stackstate-k8s-agent/scan.openvex.json reports/candidate-agent.openvex.json
+          image-pipeline-grype-vex --image "${IMAGE}" --cache-dir "${cache}" \
+            --config ~/.trivy/vex/repository.yaml --output-dir reports/candidate-vex \
+            --documents-list reports/candidate-vex-documents.txt --mode gate
+          vex_args=()
+          while IFS= read -r doc; do
+            [ -z "${doc}" ] || vex_args+=(--vex "${doc}")
+          done < reports/candidate-vex-documents.txt
+          grype "${IMAGE}" "${vex_args[@]}" --by-cve --only-fixed -o json > reports/grype-candidate.json
+          trivy image "${IMAGE}" --scanners vuln --vex repo --skip-vex-repo-update \
+            --skip-db-update --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL --exit-code 0 \
+            --format json --output reports/trivy-candidate.json
+          python3 qualification/compare.py | tee reports/comparison.txt
+          python3 _candidate/tools/build_index.py --check
+          trivy fs _candidate --scanners secret --exit-code 1 --format json --output reports/source-secrets.json
+      - name: Save qualification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: agent-python-vex-${{ matrix.arch }}
+          retention-days: 14
+          path: reports/
