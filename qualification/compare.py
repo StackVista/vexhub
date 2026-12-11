@@ -33,8 +33,8 @@ assert len(removed) == 9 and sum(removed.values()) == 9, removed
 assert {row[0] for row in removed} == expected, removed
 assert all(row[1:3] == ("python", "3.13.18") for row in removed), removed
 assert all(any(path.startswith("/opt/stackstate-agent/embedded/") for path in row[4]) for row in removed), removed
-ignored_before = collections.Counter(identity(x["match"]) for x in before.get("ignoredMatches", []))
-ignored_after = collections.Counter(identity(x["match"]) for x in after.get("ignoredMatches", []))
+ignored_before = collections.Counter(map(identity, before.get("ignoredMatches", [])))
+ignored_after = collections.Counter(map(identity, after.get("ignoredMatches", [])))
 assert ignored_after - ignored_before == removed
 assert not ignored_before - ignored_after
 

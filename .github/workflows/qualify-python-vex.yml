@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
-          ref: 9d0025c4e853fb06141c7bc8fd25bc040421feb1
+          ref: f6c7380d0ae0dd2687d4225bb5322b830611d672
           path: _candidate
           persist-credentials: false
       - name: Published interpreter identity and maintained regressions
